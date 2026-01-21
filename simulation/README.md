@@ -14,6 +14,6 @@ python run_np2sls.py    # -> np2sls_pct.pkl, np2sls_diff.pkl
 python plot_figures.py  # -> the three PNGs (reads the four PKLs)
 ```
 
-## Notes
+## Note
 
 - `np2sls_policy.py` is *pure data* (the final hyperparameter policies).
