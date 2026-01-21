@@ -1,5 +1,3 @@
-# Simulation
-
 ## Quick start
 
 From this directory:
