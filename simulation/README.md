@@ -1,7 +1,5 @@
 ## Quick start
 
-From this directory:
-
 ```bash
 python make_all.py
 ```
