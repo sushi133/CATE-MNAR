@@ -21,4 +21,3 @@ python plot_figures.py  # -> the three PNGs (reads the four PKLs)
 ## Notes
 
 - `np2sls_policy.py` is *pure data* (the final hyperparameter policies).
-- If you want to reduce runtime for testing, lower `n_sims` in `run_grid.py` and `run_np2sls.py`.
