@@ -1,20 +1,13 @@
-"""Data-generating process for the simulation study (Section 5.1, Table S2).
-
-Draws one replicate of a simulation cell: the covariate, the treatment, the outcome, and the
-three response indicators under Assumption 1, 2 or 3. The same process supplies the null-effect
-design of Section S5.2.
-"""
+"""Data-generating process of the simulation study (Section 5.1, Table S2)."""
 
 from dataclasses import dataclass
 
 import numpy as np
 
-# The treatment contrast is (t1, t0) = (1, 0) throughout.
 T0 = 0.0
 T1 = 1.0
 
-# The eight binary/continuous combinations of X, T and Y, in the order X / T / Y. Crossed
-# with the three assumptions, these give the 24 cells of Section 5.1.
+# The eight combinations of binary and continuous X / T / Y.
 TYPE_COMBOS = (
     ("bin", "bin", "bin"),
     ("bin", "bin", "cont"),
@@ -26,19 +19,16 @@ TYPE_COMBOS = (
     ("cont", "cont", "cont"),
 )
 
-# Each of X, T and Y is observed about 80% of the time.
 TARGET_RESPONSE_RATE = 0.8
 
 
 def expit(z):
-    """Inverse logit, clipped for numerical stability."""
     return 1.0 / (1.0 + np.exp(-np.clip(np.asarray(z, float), -35.0, 35.0)))
 
 
 @dataclass(frozen=True)
 class Design:
-    """One simulation cell: the assumption, the data types of X, T and Y, and the
-    covariate value at which the CATE is reported."""
+    """The assumption, the data types of X, T and Y, and the covariate value of the CATE."""
 
     dag: str
     xtype: str
@@ -54,8 +44,7 @@ def x_values(xtype):
 
 @dataclass(frozen=True)
 class DGP:
-    """Parameter values of Table S2. Setting beta_t and beta_tx to zero gives the
-    null-effect design used for Theorem 2 (ii)."""
+    """Parameter values of Table S2."""
 
     # Covariate X
     p_x: float = 0.5
@@ -91,7 +80,7 @@ class DGP:
     eta_t_bin: float = 0.4
     eta_t_cont: float = -0.4
     eta_r: float = 0.5
-    # Outcome response R^Y given (R^X, R^T) and the pathway the assumption allows
+    # Outcome response R^Y
     phi0_bin: float = 0.3
     phi0_cont: float = 0.3
     phi_x_bin: float = -0.8
@@ -104,14 +93,12 @@ class DGP:
     phi_rt: float = 0.4
 
 
-# Null-effect design of Section S5.2. Removing the treatment effect makes Y independent of
-# T given X, so completeness fails and Theorem 2 (ii) supplies the zero CATE.
+# Null-effect design (Section S5.2)
 NULL_DGP = DGP(beta_t_bin=0.0, beta_t_cont=0.0, beta_tx_bin=0.0, beta_tx_cont=0.0)
 
 
 def true_cate(design, dgp):
-    """The true CATE at design.x_ref under the outcome model of Table S2, the target against
-    which percent bias and coverage are reported."""
+    """True CATE at design.x_ref."""
     x = design.x_ref
     if design.ytype == "cont":
         return (dgp.beta_t_cont + dgp.beta_tx_cont * x) * (T1 - T0)
@@ -124,8 +111,7 @@ def true_cate(design, dgp):
 
 
 def _calibrate_intercept(eta, target):
-    """The intercept shift that puts the marginal response rate at the target of Section
-    S5.1."""
+    """Intercept shift that sets the response rate to TARGET_RESPONSE_RATE."""
     lo, hi = -30.0, 30.0
     for _ in range(35):
         mid = 0.5 * (lo + hi)
@@ -139,18 +125,16 @@ def _calibrate_intercept(eta, target):
 
 
 def _draw_response(eta, rng):
-    """Draw one response indicator at the calibrated response rate."""
     eta = eta + _calibrate_intercept(eta, TARGET_RESPONSE_RATE)
     return rng.binomial(1, expit(eta)).astype(int)
 
 
 def simulate_dataset(design, N, seed, dgp):
-    """Draw one replicate of the design. Returns the complete data, the same variables
-    with the missing entries set to NaN, and the three response indicators."""
+    """Full data, observed data (NaN where missing) and response indicators of one dataset."""
     rng = np.random.default_rng(int(seed))
     xtype, ttype, ytype = design.xtype, design.ttype, design.ytype
 
-    # Covariate, treatment, outcome.
+    # Full data
     if xtype == "bin":
         X = rng.binomial(1, dgp.p_x, size=int(N)).astype(float)
     else:
@@ -165,10 +149,11 @@ def simulate_dataset(design, N, seed, dgp):
         eta_y = dgp.beta0_bin + dgp.beta_t_bin * T + dgp.beta_x_bin * X + dgp.beta_tx_bin * T * X
         Y = rng.binomial(1, expit(eta_y)).astype(float)
     else:
-        mu_y = dgp.beta0_cont + dgp.beta_t_cont * T + dgp.beta_x_cont * X + dgp.beta_tx_cont * T * X
+        mu_y = (dgp.beta0_cont + dgp.beta_t_cont * T + dgp.beta_x_cont * X
+                + dgp.beta_tx_cont * T * X)
         Y = rng.normal(mu_y, dgp.sigma_y, size=int(N)).astype(float)
 
-    # Response indicators. R^X and R^T follow the general missingness mechanism.
+    # Response indicators
     if xtype == "bin":
         eta_rx = dgp.gamma0_bin + dgp.gamma_x_bin * X + dgp.gamma_t_bin * T
     else:
@@ -181,7 +166,6 @@ def simulate_dataset(design, N, seed, dgp):
         eta_rt = dgp.eta0_cont + dgp.eta_x_cont * X + dgp.eta_t_cont * T + dgp.eta_r * RX
     RT = _draw_response(eta_rt, rng)
 
-    # R^Y follows the outcome-response pathway that the assumption allows.
     if ytype == "bin":
         phi0, phi_x, phi_t, phi_y = dgp.phi0_bin, dgp.phi_x_bin, dgp.phi_t_bin, dgp.phi_y_bin
     else:

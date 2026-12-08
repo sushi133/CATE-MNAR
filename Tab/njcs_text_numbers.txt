@@ -1,0 +1,44 @@
+applicants: 8707
+missing education: 0.65%
+missing prior earnings: 9.59%
+missing arrest history: 6.74%
+missing treatment: 21.0%, missing outcome: 21.4%
+completeness A2, D and T given X: odds ratio 1.71 [1.42, 2.05], chi2_1 33.6, p 6.9e-09
+completeness A3, D and X^id given X^c, T=0: odds ratio 0.83 [0.67, 1.02], chi2_1 3.04, p 0.081
+completeness A3, D and X^id given X^c, T=1: odds ratio 1.30 [1.01, 1.68], chi2_1 4.20, p 0.040
+completeness A3, both credential groups: chi2_2 7.2, p 0.027
+zero earnings among the 5353 complete cases: 17.5%
+observed outcome / observed covariates and treatment, Reference: T=0 82/104, T=1 63/71
+observed outcome / observed covariates and treatment, Female: T=0 56/69, T=1 44/52
+observed outcome / observed covariates and treatment, Hispanic: T=0 29/35, T=1 20/24
+observed outcome / observed covariates and treatment, Ever arrested: T=0 34/43, T=1 21/22
+observed outcome / observed covariates and treatment, Prior earnings $1k-$5k: T=0 35/42, T=1 28/34
+observed outcome / observed covariates and treatment, Age 18-19, prior earnings $1k-$5k: T=0 25/28, T=1 18/25
+observed outcome / observed covariates and treatment, Female parent, age 20-24: T=0 24/29, T=1 22/23
+Para reference A1: 91.8 [55.9, 128.4] (bootstrap)
+Para reference A2: 93.8 [57.5, 128.5] (bootstrap)
+Para reference A3: 93.3 [55.4, 127.9] (bootstrap)
+NP reference A1: 102.0 [12.9, 211.3] (bootstrap)
+NP reference A2: 95.3 [13.4, 202.6] (bootstrap)
+NP reference A3: 103.2 [1.1, 214.1] (bootstrap)
+Para estimates positive at every profile and assumption: True
+Para intervals that include zero: 1 of 21 (Hispanic A1)
+Para profile with the smallest / largest estimates: Hispanic / Age 18-19, prior earnings $1k-$5k
+  Hispanic A1: 48.3 [-4.0, 104.9]
+  Hispanic A2: 54.9 [1.1, 109.1]
+  Hispanic A3: 55.0 [0.3, 104.3]
+  Age 18-19, prior earnings $1k-$5k A1: 129.8 [83.1, 184.4]
+  Age 18-19, prior earnings $1k-$5k A2: 134.8 [87.8, 190.2]
+  Age 18-19, prior earnings $1k-$5k A3: 134.7 [85.6, 189.7]
+NP intervals that include zero: 16 of 21 (by assumption: A1 5, A2 5, A3 6)
+NP intervals that overlap the Para interval: 21 of 21
+NP exact systems: 21, on the boundary: 16
+sensitivity A1: estimates 87.2-94.6, smallest lower endpoint 51.5, interior for delta in [-2.0, 2.0]
+  delta = 0: 91.8 [55.9, 128.4] (bootstrap)
+sensitivity A2: estimates 84.6-94.3, smallest lower endpoint 47.9, interior for delta in [-0.8, 0.4] with estimates 84.7-94.3; boundary estimates 84.6, 86.0
+  delta = 0: 93.8 [57.5, 128.5] (bootstrap)
+  boundary fits: log-likelihood at least 7.0 below delta = 0
+sensitivity A3: estimates 84.6-93.5, smallest lower endpoint 50.3, interior for delta in [-0.7, 0.6] with estimates 85.0-93.5; boundary estimates 84.6
+  delta = 0: 93.3 [55.4, 127.9] (bootstrap)
+  boundary fits: log-likelihood at least 24.4 below delta = 0
+sensitivity, all assumptions: estimates 84.6-94.6, smallest lower endpoint 47.9

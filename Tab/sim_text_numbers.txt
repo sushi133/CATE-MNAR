@@ -1,0 +1,55 @@
+A1 CCA |PB| by design: A1 B/B/B 0.4, A1 B/B/C 0.1, A1 B/C/B 0.6, A1 B/C/C 0.0, A1 C/B/B 0.2, A1 C/B/C 0.3, A1 C/C/B 1.1, A1 C/C/C 0.1
+A1 CCA coverage (%): 94.4-95.4
+A1 Para |PB| by design: A1 B/B/B 0.4, A1 B/B/C 0.1, A1 B/C/B 0.6, A1 B/C/C 0.0, A1 C/B/B 0.2, A1 C/B/C 0.3, A1 C/C/B 1.1, A1 C/C/C 0.1
+A1 Para coverage (%): 94.2-95.4
+A1 Para (full) |PB| by design: A1 B/B/B 0.4, A1 B/B/C 0.1, A1 B/C/B 0.7, A1 B/C/C 0.1, A1 C/B/B 0.2, A1 C/B/C 0.2, A1 C/C/B 1.1, A1 C/C/C 0.2
+A1 Para (full) coverage (%): 94.0-95.6
+A1 NP |PB| by design: A1 B/B/B 0.4, A1 B/B/C 0.1, A1 B/C/B 0.3, A1 B/C/C 0.1, A1 C/B/B 0.7, A1 C/B/C 0.3, A1 C/C/B 6.4, A1 C/C/C 0.2
+A1 NP coverage (%): 93.6-95.4
+A1 MI |PB| by design: A1 B/B/B 1.0, A1 B/B/C 1.3, A1 B/C/B 7.6, A1 B/C/C 0.6, A1 C/B/B 5.5, A1 C/B/C 3.3, A1 C/C/B 6.8, A1 C/C/C 0.8
+A1 MI coverage (%): 87.9-94.8
+A2/A3 Oracle |PB|: 0.0-0.9
+A2/A3 Oracle coverage (%): 93.5-95.4
+A2/A3 CCA |PB|: 7.2-36.0
+A2/A3 CCA coverage (%): 15.9-77.6
+A2/A3 MI |PB|: 15.4-45.2
+A2/A3 MI coverage (%): 6.4-72.0
+A2/A3 NP |PB|: 0.5-7.6
+A2/A3 NP coverage (%): 93.0-95.9
+A2/A3 Para |PB|: 0.0-1.5
+A2/A3 Para coverage (%): 94.3-96.5
+A2/A3 Para (full) |PB|: 0.0-1.4
+A2/A3 Para (full) coverage (%): 94.1-96.6
+A2/A3 NP |PB| by design: A2 B/B/B 0.5, A2 B/C/B 0.8, A2 B/C/C 2.0, A2 C/B/B 1.4, A2 C/C/B 7.6, A2 C/C/C 1.4, A3 B/B/B 1.0, A3 B/C/B 4.8, A3 C/B/B 3.7, A3 C/B/C 2.3, A3 C/C/B 4.4, A3 C/C/C 1.5
+A2/A3 NP coverage outside the all-binary designs (%): 93.0-95.9
+Para (full)/Para SD ratio (range over designs): 0.89-0.98
+all-binary designs, NP coverage (%): A2 B/B/B 94.2, A3 B/B/B 95.3
+all-binary designs, NP interval length: A2 B/B/B 0.16, A3 B/B/B 0.25
+all-binary designs, Para coverage (%): A2 B/B/B 94.4, A3 B/B/B 94.3
+all-binary designs, Para interval length: A2 B/B/B 0.16, A3 B/B/B 0.18
+A2/A3 NP max |Bias|/SD over designs and x: 0.48 (A2 B/C/C x=1)
+A2/A3 Para max |Bias|/SD over designs and x: 0.13 (A2 C/C/B x=-1)
+A2/A3 Para (full) max |Bias|/SD over designs and x: 0.13 (A2 C/C/B x=-1)
+null NP coverage (%): 94.2-99.6
+null NP |Bias|: 0.0009-0.0040
+null Para coverage (%): 95.0-96.0
+null Para |Bias|: 0.0002-0.0021
+null NP/Para SD ratio: A2 B/B/B 0.9, A2 B/C/B 2.4, A2 B/C/C 9.0, A2 C/B/B 1.4, A2 C/C/B 2.2, A2 C/C/C 2.7
+null NP coverage, continuous outcome (%): 96.4-99.6
+null interval length NP | Para: B/B/B 0.16 | 0.18, B/C/B 0.21 | 0.09, B/C/C 1.34 | 0.18, C/B/B 0.26 | 0.18, C/C/B 0.16 | 0.07, C/C/C 0.38 | 0.15
+null NP coverage (%) by design: A2 B/B/B 94.7, A2 B/C/B 94.2, A2 B/C/C 99.6, A2 C/B/B 94.5, A2 C/C/B 94.6, A2 C/C/C 96.4
+null Para coverage (%) by design: A2 B/B/B 95.8, A2 B/C/B 95.3, A2 B/C/C 96.0, A2 C/B/B 95.0, A2 C/C/B 95.9, A2 C/C/C 95.6
+tuning, continuous outcome: mean PB range: -2.9 to 2.3
+tuning, continuous outcome: RMSE at the fixed tuning above the grid minimum: at most 8% (A2 C/C/C)
+tuning, continuous outcome: largest RMSE above the grid minimum: 40% (A3 C/C/C; J_y=4, J_w=3, kappa=0.1)
+tuning, binary outcome A2 C/B/B: kappa 0.1 -> 10: mean PB -1.3 -> -1.5; RMSE +0%
+tuning, binary outcome A2 C/C/B: kappa 0.1 -> 10: mean PB 1.3 -> 1.0; RMSE -0%
+tuning, binary outcome A3 B/C/B: kappa 0.1 -> 10: mean PB -8.9 -> -3.1; RMSE -19%
+tuning, binary outcome A3 C/C/B: kappa 0.1 -> 10: mean PB -6.9 -> 0.9; RMSE -9%
+tuning, K_z and K_w: RMSE at the fixed value above the smallest on its grid: at most 7% (A2 C/C/C K_w)
+tuning, fewer instrument terms: largest RMSE increase: 41% (A2 B/C/C K_z=3)
+tuning, b_out halved: RMSE change by design: A2 B/C/B +36%, A2 B/C/C +160%, A2 C/B/B +32%, A2 C/C/B +89%, A2 C/C/C +0%, A3 B/C/B +27%, A3 C/B/B +27%, A3 C/B/C +449%, A3 C/C/B +77%, A3 C/C/C +0%
+tuning, b_out halved: largest bias/SD over the covariate values: 0.27 (A3 C/C/C)
+tuning, b_out doubled: RMSE change by design: A2 B/C/B -26%, A2 B/C/C +0%, A2 C/B/B -20%, A2 C/C/B -6%, A2 C/C/C +0%, A3 B/C/B -15%, A3 C/B/B -16%, A3 C/B/C +0%, A3 C/C/B -4%, A3 C/C/C +0%
+tuning, b_out doubled: largest bias/SD over the covariate values: 1.59 (A2 C/C/B)
+tuning, fixed tuning: largest bias/SD over the covariate values: 0.48 (A2 B/C/C)
