@@ -4,7 +4,7 @@
     python misspecification.py --figure-only               # Figure S4 from the stored results
 """
 
-import run_simulation as rs  # imported first, to cap the BLAS thread count
+import run_simulation as rs  # imported before numpy, so each worker process uses one thread
 
 import argparse
 import warnings
