@@ -47,8 +47,8 @@ def replicate_seeds(base_seed, spawn_key, n_reps):
 
 
 def stage_designs(stage):
-    """(assumption, data types, spawn key) of each design in a stage; designs where completeness
-    fails are left out."""
+    """Designs of a stage, each as (assumption, data types, key), where the key gives the design
+    its own random seeds; designs where completeness fails are left out."""
     if stage == "main":
         return [(dag, combo, (DAGS.index(dag), TYPE_COMBOS.index(combo)))
                 for dag in DAGS for combo in TYPE_COMBOS
