@@ -64,7 +64,7 @@ def _truth_and_data(dag, xtype, ttype, ytype, seed):
 
 
 def one_fit(task):
-    """NP at one grid point on one replicate: the errors against the true CATE."""
+    """NP with one setting from grid_points on one replicate: the errors against the true CATE."""
     dag, xtype, ttype, ytype, seed, point = task
     design, xvals, truth, data = _truth_and_data(dag, xtype, ttype, ytype, seed)
     try:
@@ -76,7 +76,7 @@ def one_fit(task):
 
 
 def one_fit_oat(task):
-    """NP at one one-at-a-time point on one replicate: the errors at each covariate value."""
+    """NP with one setting from oat_points on one replicate: the errors at each covariate value."""
     dag, xtype, ttype, ytype, seed, (param, value, changes, b_out) = task
     design, xvals, truth, data = _truth_and_data(dag, xtype, ttype, ytype, seed)
     try:
