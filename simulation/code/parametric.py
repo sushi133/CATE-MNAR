@@ -17,7 +17,7 @@ MI_MAX_TRIES = 50          # rejection-sampling rounds per draw
 RESPONSE_STARTS = (-3.0, 0.0, 3.0)   # starting values of the response coefficient on Y
 MLE_MAX_ITER = 5000
 MLE_GTOL = 1e-7
-FULL_MAXCOR = 50           # L-BFGS-B memory of Para (full)
+FULL_MAXCOR = 50           # optimizer setting for Para (full), which has many parameters
 
 
 # Regression fits and the CATE
