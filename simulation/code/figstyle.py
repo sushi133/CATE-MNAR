@@ -22,7 +22,7 @@ def pyplot(xticks=True, yticks=True):
 
 
 def save(fig, name):
-    """Write a figure to Tab/ without a creation date."""
+    """Write a figure to Tab/."""
     import matplotlib.pyplot as plt
     TAB_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(TAB_DIR / name, metadata={"CreationDate": None})
