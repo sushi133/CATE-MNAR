@@ -239,8 +239,7 @@ def _log_y_given_xt(ytype, y, x, t, prm):
 
 
 def _rejection(propose, log_accept, k, rng, grid):
-    """Rejection sampling for the units in a mask; units still unaccepted after MI_MAX_TRIES
-    rounds are drawn from a fine grid."""
+    """Draw one value per unit by rejection sampling, or from a grid after MI_MAX_TRIES rounds."""
     out = np.full(k, np.nan)
     todo = np.ones(k, bool)
     for _ in range(MI_MAX_TRIES):
