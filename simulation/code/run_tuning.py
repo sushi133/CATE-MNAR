@@ -39,7 +39,8 @@ def grid_points(dag, xtype, ttype, ytype):
 
 
 def oat_points(dag, xtype, ttype, ytype):
-    """(parameter, value, tuning changes, b_out) of the one-at-a-time points."""
+    """The fixed tuning, then K_z, K_w and b_out changed one at a time (when they apply). Each
+    setting is (parameter, value, changes to the fixed tuning, b_out)."""
     design = Design(dag, xtype, ttype, ytype)
     if dag == "A1" or npe.is_exact(design):
         return []
