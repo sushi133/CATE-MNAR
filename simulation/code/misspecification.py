@@ -46,7 +46,7 @@ def _respond(eta, u):
 
 
 def simulate(dag, component, amount, u, dgp=DGP()):
-    """Design C/B/B with one component departing by amount, from the uniform draws u."""
+    """Design C/B/B with one component departing by amount, from the random numbers u."""
     a = float(amount)
     ux, ut, uy, urx, urt, ury = u
     if component == "P(X)" and a > 0:
@@ -96,7 +96,7 @@ def build_tasks(n_sims, n_obs):
 def one_replicate(task):
     """Para and Para (full) at every point of one assumption on one replicate."""
     dag, rep, seed, n_obs = task
-    u = np.random.default_rng(int(seed)).random((6, n_obs))
+    u = np.random.default_rng(int(seed)).random((6, n_obs))  # the same for every point
     truth = [true_cate(Design(dag, XTYPE, TTYPE, YTYPE, x_ref=x), DGP()) for x in X_VALUES]
     rows = []
     for comp, a in points():
