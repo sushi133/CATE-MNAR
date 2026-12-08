@@ -4,7 +4,7 @@
     python run_tuning.py --n-sims 1000 --n-jobs 8 [--part grid|oat|all]
 """
 
-import run_simulation as rs  # imported first, to cap the BLAS thread count
+import run_simulation as rs  # imported before numpy, so each worker process uses one thread
 
 import argparse
 import warnings
