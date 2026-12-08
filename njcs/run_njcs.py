@@ -14,11 +14,12 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2
 
+# Code shared with the simulation study
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "simulation" / "code"))
-import exact_inference as xi  # noqa: E402
-import parametric as par  # noqa: E402
-from dgp import expit  # noqa: E402
-from figstyle import BLUE, GRID, INK, MUTED, ORANGE, TAB_DIR, pyplot, save  # noqa: E402
+import exact_inference as xi
+import parametric as par
+from dgp import expit
+from figstyle import BLUE, GRID, INK, MUTED, ORANGE, TAB_DIR, pyplot, save
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_CSV = SCRIPT_DIR / "Jobcorpdata.csv"
