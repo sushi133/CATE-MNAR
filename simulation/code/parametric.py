@@ -422,10 +422,16 @@ def _response_starts(n_coef, rate, y_col, scale=1.0):
 
 def binary_selection_mle(Xo, do, Xm, Vo, V1, V0, off_o=0.0, off1=0.0, off0=0.0, y_col=None):
     """Maximum likelihood for a binary outcome D whose response may depend on D (Section 4.2).
-    Xo, do: outcome design and outcome of the respondents; Xm: outcome design of the
-    nonrespondents; Vo, V1, V0: response design of the respondents and of the nonrespondents at
-    D = 1 and D = 0; off_*: offsets of the response logit (Section 4.4).
-    Returns (beta, phi, log-likelihood)."""
+
+    Xo, do   outcome-model covariates and outcomes of the respondents
+    Xm       outcome-model covariates of the nonrespondents
+    Vo       response-model covariates of the respondents
+    V1, V0   response-model covariates of the nonrespondents, with D set to 1 and to 0
+    off_*    offsets added to the response model (sensitivity analysis, Section 4.4)
+    y_col    column of D among the response-model covariates (None if absent)
+
+    Returns the outcome coefficients, the response coefficients and the log-likelihood.
+    """
     Xo, Xm, Vo, V1, V0 = (np.asarray(a, float) for a in (Xo, Xm, Vo, V1, V0))
     do = np.asarray(do, float)
     pb = Xo.shape[1]
